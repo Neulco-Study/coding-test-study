@@ -1,4 +1,4 @@
-package BOJ_2027.Week2_자료구조;
+package BOJ_2027.Week2_자료구조_우선순위큐;
 
 import java.io.BufferedReader;
 import java.io.IOException;
