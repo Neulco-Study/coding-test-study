@@ -15,8 +15,8 @@ public class 피보나치수_2747_김준현_1211 {
 		arr[0] = 0;
 		arr[1] = 1;
 
-		for (int i = 0; i < N - 1; i++) {
-			arr[i + 2] = arr[i] + arr[i + 1];
+		for (int i = 2; i <= N; i++) {
+			arr[i] = arr[i - 1] + arr[i - 2];
 		}
 		System.out.println(arr[N]);
 	}
