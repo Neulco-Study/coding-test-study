@@ -26,7 +26,7 @@ public class 별찍기9_2446_김준현_1213 {
 			for (int j = 0; j < i; j++) {
 				sb.append(" ");
 			}
-			for (int k = (2 * N - 1) - (2 * i); k > 0 ; k--) {
+			for (int k = 0; k < (2 * N - 1) - (2 * i); k++) {
 				sb.append("*");
 			}
 			sb.append("\n");
