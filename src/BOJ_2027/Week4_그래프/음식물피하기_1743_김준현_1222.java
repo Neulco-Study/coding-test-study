@@ -3,8 +3,6 @@ package BOJ_2027.Week4_그래프;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayDeque;
-import java.util.Queue;
 import java.util.StringTokenizer;
 
 // 2026.12.22(화)
@@ -12,8 +10,8 @@ public class 음식물피하기_1743_김준현_1222 {
 	static int N, M, K;
 	static int[] dr = {0, 0, -1, 1};
 	static int[] dc = {1, -1, 0, 0};
-	static boolean[][] visited;
 	static boolean[][] food;
+	static boolean[][] visited;
 
 	public static void main(String[] args) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -34,8 +32,8 @@ public class 음식물피하기_1743_김준현_1222 {
 		int maxSize = 0;
 		for (int r = 1; r <= N; r++) {
 			for (int c = 1; c <= M; c++) {
-				if(food[r][c] && !visited[r][c]) {
-					int size = bfs(r,c);
+				if (food[r][c] && !visited[r][c]) {
+					int size = dfs(r, c);
 					maxSize = Math.max(maxSize, size);
 				}
 			}
@@ -43,31 +41,22 @@ public class 음식물피하기_1743_김준현_1222 {
 		System.out.println(maxSize);
 	}
 
-	private static int bfs(int startR, int startC) {
-		Queue<int[]> q = new ArrayDeque<>();
-		q.offer(new int[] {startR, startC});
-		visited[startR][startC] = true;
+	private static int dfs(int r, int c) {
+		visited[r][c] = true;
 
-		int size = 1;
+		int size = 1; // 현재 음식물 1개부터 시작
 
-		while (!q.isEmpty()) {
-			int[] cur = q.poll();
-			int curR = cur[0];
-			int curC = cur[1];
+		for (int i = 0; i < 4; i++) {
+			int nr = r + dr[i];
+			int nc = c + dc[i];
 
-			for (int i = 0; i < 4; i++) {
-				int nR = curR + dr[i];
-				int nC = curC + dc[i];
-
-				if (nR >= 1 && nR <= N && nC >= 1 && nC <= M) {
-					if (food[nR][nC] && !visited[nR][nC]) {
-						visited[nR][nC] = true;
-						q.offer(new int[] {nR, nC});
-						size++;
-					}
+			if (nr >= 1 && nr <= N && nc >= 1 && nc <= M) {
+				if (food[nr][nc] && !visited[nr][nc]) { // 음식물이 있고 아직 방문하지 않았다면
+					size += dfs(nr, nc);
 				}
 			}
 		}
+
 		return size;
 	}
 }
